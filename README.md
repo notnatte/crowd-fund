@@ -1,42 +1,66 @@
-# 🏗️ CrowdFund — Foundry Smart Contract
+## Foundry
 
-A decentralized crowdfunding contract built with Foundry.
+**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-## Features
-- Create campaigns with a goal and duration
-- Pledge ETH to campaigns
-- Owner claims funds if goal is reached
-- Pledgers get refunds if goal is not reached
-- Full event emission for all actions
+Foundry consists of:
 
-## Setup & Run (exact commands)
+- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
+- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
+- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
 
-```bash
-# 1. Extract zip, enter folder
-cd crowd-fund
+## Documentation
 
-# 2. Init & install forge-std
-forge init --force
-forge install foundry-rs/forge-std
+https://book.getfoundry.sh/
 
-# 3. Copy your files into place (if needed)
-# src/CrowdFund.sol, test/CrowdFund.t.sol, script/DeployCrowdFund.s.sol
+## Usage
 
-# 4. Run tests (screenshot this)
-forge test -v
+### Build
 
-# 5. Terminal 1: start local chain
-anvil
-
-# 6. Terminal 2: deploy
-forge script script/DeployCrowdFund.s.sol:DeployCrowdFund \
-  --rpc-url http://127.0.0.1:8545 \
-  --broadcast -vvvv
+```shell
+$ forge build
 ```
 
-## Contract Interface
-- `create(uint256 goal, uint256 duration)` — create a campaign
-- `pledge(uint256 campaignId)` — pledge ETH (payable)
-- `claim(uint256 campaignId)` — owner claims if goal reached
-- `refund(uint256 campaignId)` — get refund if goal not reached
-- `getCampaign(uint256 campaignId)` — view campaign details
+### Test
+
+```shell
+$ forge test
+```
+
+### Format
+
+```shell
+$ forge fmt
+```
+
+### Gas Snapshots
+
+```shell
+$ forge snapshot
+```
+
+### Anvil
+
+```shell
+$ anvil
+```
+
+### Deploy
+
+```shell
+$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```
+
+### Cast
+
+```shell
+$ cast <subcommand>
+```
+
+### Help
+
+```shell
+$ forge --help
+$ anvil --help
+$ cast --help
+```
